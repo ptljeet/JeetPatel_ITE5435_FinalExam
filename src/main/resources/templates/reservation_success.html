@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reservation Saved</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      padding: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    h2 {
+      color: #555;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1rem;
+      margin: 10px 0;
+    }
+    .label {
+      font-weight: 600;
+      color: #444;
+    }
+    a {
+      display: inline-block;
+      margin-top: 25px;
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+      color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <h2>Reservation Created</h2>
+  <p><span class="label">ID:</span> <span th:text="${reservation.id}"></span></p>
+  <p><span class="label">Flight:</span> <span th:text="${reservation.flightNumber}"></span></p>
+  <p>
+    From <span th:text="${reservation.origin}"></span> to <span th:text="${reservation.destination}"></span> on <span th:text="${reservation.travelDate}"></span>
+  </p>
+  <p>
+    <span class="label">Customer:</span> <span th:text="${reservation.customer.firstName}"></span> <span th:text="${reservation.customer.lastName}"></span> (<span th:text="${reservation.customer.email}"></span>)
+  </p>
+  <p>
+    <span class="label">Payment:</span> <span th:text="${reservation.payment.amount}"></span> <span th:text="${reservation.payment.currency}"></span> via <span th:text="${reservation.payment.method}"></span>
+  </p>
+
+  <a th:href="@{/}">Create another</a>
+</body>
+</html>
